@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="flame">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="title" content="Starbucks Nutrition Calculator — Track Calories & Macros Free (2026)" />
+  <meta name="description" content="Use our free Starbucks Nutrition Calculator to track calories, protein, carbs and fat in every Starbucks drink. 100% free, accurate, and updated 2026." />
+  <meta property="og:title" content="Starbucks Nutrition Calculator" />
+  <meta property="og:description" content="Track calories, macros & build your perfect Starbucks drink instantly." />
+  <meta property="og:url" content="https://starbucksnutritioncalculator.org" />
+  <link rel="canonical" href="https://starbucksnutritioncalculator.org" />
+  <title>Starbucks Nutrition Calculator — Track Calories & Macros Free (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Starbucks Nutrition Calculator",
+    "url": "https://starbucksnutritioncalculator.org",
+    "applicationCategory": "HealthApplication",
+    "description": "Free Starbucks nutrition and calorie calculator",
+    "author": { "@type": "Person", "name": "Dipendra" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How many calories in a Starbucks latte?", "acceptedAnswer": { "@type": "Answer", "text": "A standard Starbucks Caffe Latte (Grande, 2% milk) contains approximately 190 calories." } },
+      { "@type": "Question", "name": "Is this calculator free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, our Starbucks Nutrition Calculator is 100% free to use." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- ===== COLOR THEME SWITCHER ===== -->
+<div class="theme-switcher" id="themeSwitcher">
+  <button class="theme-toggle-btn" id="themeToggleBtn" title="Change Color Theme">
+    <span class="palette-icon">🎨</span>
+    <span class="toggle-label">Themes</span>
+  </button>
+  <div class="theme-panel" id="themePanel">
+    <p class="theme-panel-title">Choose Color Theme</p>
+    <div class="theme-options">
+      <button class="theme-opt active" data-theme="flame" title="Flame Orange">
+        <span class="swatch" style="background:linear-gradient(135deg,#FF4500,#FF6B00)"></span>
+        <span>Flame</span>
+      </button>
+      <button class="theme-opt" data-theme="ocean" title="Ocean Blue">
+        <span class="swatch" style="background:linear-gradient(135deg,#0066CC,#00B4DB)"></span>
+        <span>Ocean</span>
+      </button>
+      <button class="theme-opt" data-theme="forest" title="Forest Green">
+        <span class="swatch" style="background:linear-gradient(135deg,#1B5E20,#43A047)"></span>
+        <span>Forest</span>
+      </button>
+      <button class="theme-opt" data-theme="royal" title="Royal Purple">
+        <span class="swatch" style="background:linear-gradient(135deg,#4A148C,#7B1FA2)"></span>
+        <span>Royal</span>
+      </button>
+    </div>
+    <button class="download-theme-btn" id="downloadBtn">⬇ Download This Theme</button>
+  </div>
+</div>
+
+<!-- ===== DARK MODE TOGGLE ===== -->
+<button class="dark-toggle" id="darkToggle" title="Toggle Dark Mode">🌙</button>
+
+<!-- ===== COOKIE BANNER ===== -->
+<div class="cookie-banner" id="cookieBanner">
+  <p>🍪 We use cookies to improve your experience. <a href="#">Learn more</a></p>
+  <button onclick="document.getElementById('cookieBanner').style.display='none'">Accept</button>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">☕</span>
+      <span class="logo-text">Starbucks<span class="logo-accent">Calc</span></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#" class="nav-link">Home</a>
+      <a href="#calculator" class="nav-link">Calculator</a>
+      <a href="#blog" class="nav-link">Blog</a>
+      <a href="#menu-guide" class="nav-link">Menu Guide</a>
+      <a href="#nutrition-tips" class="nav-link">Nutrition Tips</a>
+      <a href="#recipes" class="nav-link">Recipes</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <a href="#calculator" class="btn-cta">Start Calculator</a>
+    <button class="hamburger" id="hamburger">&#9776;</button>
+  </div>
+</header>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <div class="hero-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-text animate-up">
+      <div class="hero-badge">✅ Free Tool &nbsp;|&nbsp; ✅ 100% Accurate &nbsp;|&nbsp; ✅ Updated 2026</div>
+      <h1 class="hero-h1">Starbucks Nutrition<br><span class="gradient-text">Calculator</span></h1>
+      <p class="hero-sub">Track Calories, Macros & Build Your Perfect Starbucks Drink Instantly</p>
+      <p class="hero-desc">Use our free Starbucks Nutrition Calculator to instantly track calories, protein, carbs, and fat in every Starbucks drink and food item. Whether you're on a diet, tracking macros, or just making smarter choices — we've got you covered.</p>
+      <div class="hero-btns">
+        <a href="#calculator" class="btn-primary">Calculate Now ↓</a>
+        <a href="#menu-guide" class="btn-outline">Explore Menu Guide</a>
+      </div>
+    </div>
+    <div class="hero-card animate-up delay-2">
+      <div class="nutrition-preview-card">
+        <div class="npc-header">☕ Grande Caramel Latte</div>
+        <div class="npc-big">380 <span>kcal</span></div>
+        <div class="npc-bars">
+          <div class="npc-bar-row"><span>Protein</span><div class="npc-bar"><div class="fill protein" style="width:45%"></div></div><span>14g</span></div>
+          <div class="npc-bar-row"><span>Carbs</span><div class="npc-bar"><div class="fill carbs" style="width:70%"></div></div><span>52g</span></div>
+          <div class="npc-bar-row"><span>Fat</span><div class="npc-bar"><div class="fill fat" style="width:35%"></div></div><span>11g</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALCULATOR SECTION ===== -->
+<section class="calculator-section" id="calculator">
+  <div class="container">
+    <div class="section-label">🔥 Main Tool</div>
+    <h2 class="section-title">Build Your Drink & Track Nutrition</h2>
+    <p class="section-desc">Select items, customize your order, and see your full nutrition breakdown in real time.</p>
+
+    <div class="calc-wrapper">
+      <!-- LEFT PANEL -->
+      <div class="calc-left">
+        <div class="calc-search-row">
+          <input type="text" id="searchInput" class="calc-search" placeholder="🔍 Search drinks, food, ingredients..." />
+        </div>
+        <div class="calc-filter-row">
+          <select id="categoryFilter" class="calc-select">
+            <option value="all">All Categories</option>
+            <option value="hot">Hot Drinks</option>
+            <option value="cold">Cold Drinks</option>
+            <option value="frapp">Frappuccinos</option>
+            <option value="milk">Milk Options</option>
+            <option value="syrup">Syrups & Toppings</option>
+            <option value="food">Food Items</option>
+            <option value="addon">Add-ons & Extras</option>
+          </select>
+        </div>
+        <div class="items-list" id="itemsList"></div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="calc-right">
+        <div class="nutrition-card sticky-card">
+          <div class="nc-header">
+            <span>📊 Your Nutrition Summary</span>
+            <button class="clear-btn" id="clearAll">Clear All</button>
+          </div>
+          <div class="nc-calories">
+            <span id="totalCalories">0</span>
+            <small>calories</small>
+          </div>
+          <div class="nc-macros">
+            <div class="macro-row">
+              <div class="macro-label"><span class="dot protein-dot"></span>Protein</div>
+              <div class="macro-bar-wrap"><div class="macro-bar"><div class="macro-fill protein-fill" id="proteinBar"></div></div></div>
+              <div class="macro-val" id="proteinVal">0g</div>
+            </div>
+            <div class="macro-row">
+              <div class="macro-label"><span class="dot carbs-dot"></span>Carbs</div>
+              <div class="macro-bar-wrap"><div class="macro-bar"><div class="macro-fill carbs-fill" id="carbsBar"></div></div></div>
+              <div class="macro-val" id="carbsVal">0g</div>
+            </div>
+            <div class="macro-row">
+              <div class="macro-label"><span class="dot fat-dot"></span>Fat</div>
+              <div class="macro-bar-wrap"><div class="macro-bar"><div class="macro-fill fat-fill" id="fatBar"></div></div></div>
+              <div class="macro-val" id="fatVal">0g</div>
+            </div>
+            <div class="macro-row">
+              <div class="macro-label"><span class="dot sugar-dot"></span>Sugar</div>
+              <div class="macro-bar-wrap"><div class="macro-bar"><div class="macro-fill sugar-fill" id="sugarBar"></div></div></div>
+              <div class="macro-val" id="sugarVal">0g</div>
+            </div>
+          </div>
+          <div class="selected-items" id="selectedItems">
+            <p class="empty-msg">Add items from the left panel to start tracking 👆</p>
+          </div>
+          <div class="nc-actions">
+            <button class="action-btn" id="saveMeal">💾 Save Meal</button>
+            <button class="action-btn" id="shareResult">🔗 Share</button>
+            <button class="action-btn" id="downloadPDF">⬇ PDF</button>
+          </div>
+          <div class="save-status" id="saveStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-works">
+  <div class="container">
+    <div class="section-label">Simple Steps</div>
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">🔍</div>
+        <div class="step-num">01</div>
+        <h3>Search Your Drink</h3>
+        <p>Use the search bar to find any Starbucks drink or food item instantly.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">⚙️</div>
+        <div class="step-num">02</div>
+        <h3>Customize Ingredients</h3>
+        <p>Add milk options, syrups, toppings, and extras to match your real order.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">📊</div>
+        <div class="step-num">03</div>
+        <h3>Get Instant Nutrition</h3>
+        <p>See real-time calories and macros update the moment you add items.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section class="benefits">
+  <div class="container">
+    <div class="section-label">Why Use Us</div>
+    <h2 class="section-title">Benefits of Our Calculator</h2>
+    <div class="benefits-grid">
+      <div class="benefit-card"><span class="b-icon">🎯</span><h4>Track Calories Accurately</h4><p>Get precise calorie counts for every Starbucks item.</p></div>
+      <div class="benefit-card"><span class="b-icon">💪</span><h4>Monitor Macros Daily</h4><p>Stay on top of protein, carbs, and fat intake.</p></div>
+      <div class="benefit-card"><span class="b-icon">⚖️</span><h4>Support Weight Loss</h4><p>Make informed decisions that support your goals.</p></div>
+      <div class="benefit-card"><span class="b-icon">🌿</span><h4>Build Healthy Habits</h4><p>Discover lower calorie alternatives you'll love.</p></div>
+      <div class="benefit-card"><span class="b-icon">🔄</span><h4>Compare Drink Options</h4><p>Side-by-side nutrition comparison made easy.</p></div>
+      <div class="benefit-card"><span class="b-icon">🧠</span><h4>Smarter Food Choices</h4><p>Backed by accurate, up-to-date nutrition data.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORY BLOCKS ===== -->
+<section class="categories" id="menu-guide">
+  <div class="container">
+    <div class="section-label">Explore</div>
+    <h2 class="section-title">Browse by Category</h2>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon">📋</div>
+        <h3>Menu Guide</h3>
+        <p>Complete Starbucks menu with full nutrition breakdown for every item including drinks and food.</p>
+        <a href="#" class="cat-cta">Explore Menu Guide →</a>
+      </div>
+      <div class="cat-card" id="nutrition-tips">
+        <div class="cat-icon">🥗</div>
+        <h3>Nutrition Guide</h3>
+        <p>Learn about low calorie drinks, high protein options, and the healthiest Starbucks choices available.</p>
+        <a href="#" class="cat-cta">Read Nutrition Guide →</a>
+      </div>
+      <div class="cat-card" id="recipes">
+        <div class="cat-icon">📖</div>
+        <h3>Recipes & Tips</h3>
+        <p>Discover homemade Starbucks-inspired recipes and healthy drink tips to enjoy at home.</p>
+        <a href="#" class="cat-cta">Browse Recipes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOG SECTION ===== -->
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div class="section-label">Latest Articles</div>
+    <h2 class="section-title">From The Blog</h2>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#FF4500,#FF6B00)">☕</div>
+        <div class="blog-body">
+          <span class="blog-tag">Low Calorie</span>
+          <h4>10 Best Low Calorie Starbucks Drinks in 2026</h4>
+          <p>Discover the top 10 drinks that taste amazing but won't wreck your calorie goals.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#1B5E20,#43A047)">🥤</div>
+        <div class="blog-body">
+          <span class="blog-tag">Keto</span>
+          <h4>Starbucks Keto Drinks — Complete 2026 Guide</h4>
+          <p>Stay in ketosis without giving up your favourite Starbucks drinks.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#0066CC,#00B4DB)">🌿</div>
+        <div class="blog-body">
+          <span class="blog-tag">Healthy Eating</span>
+          <h4>How to Order Healthy at Starbucks</h4>
+          <p>Expert tips for making healthier swaps without sacrificing flavour.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#4A148C,#7B1FA2)">💪</div>
+        <div class="blog-body">
+          <span class="blog-tag">Protein</span>
+          <h4>Starbucks High Protein Drinks List</h4>
+          <p>The best high protein options at Starbucks for fitness lovers.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#FF6B00,#FFD700)">⭐</div>
+        <div class="blog-body">
+          <span class="blog-tag">Secret Menu</span>
+          <h4>Starbucks Secret Menu Nutrition Facts</h4>
+          <p>Nutrition data on the most popular Starbucks secret menu items.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#C62828,#E53935)">⚖️</div>
+        <div class="blog-body">
+          <span class="blog-tag">Weight Loss</span>
+          <h4>Best Starbucks Drinks for Weight Loss</h4>
+          <p>Science-backed picks to support your weight loss journey at Starbucks.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SEO CONTENT ===== -->
+<section class="seo-content">
+  <div class="container seo-inner">
+    <h2>What is the Starbucks Nutrition Calculator?</h2>
+    <p>The Starbucks Nutrition Calculator is a free, interactive online tool designed to help you instantly calculate the calories, protein, carbohydrates, fat, and sugar content of any Starbucks drink or food item. Whether you are building a custom order or comparing menu items, our tool gives you accurate, real-time nutrition data at your fingertips.</p>
+    <h2>How to Use This Calculator</h2>
+    <p>Using our calculator is simple. Search for your favourite Starbucks item using the search bar, select your category from the dropdown menu, and add items to your order. The nutrition summary panel on the right updates in real-time, showing your total calories and macros as you build your meal.</p>
+    <h2>Starbucks Low Calorie Drinks Guide</h2>
+    <p>Looking for low calorie options at Starbucks? Some of the best choices include the Americano, Cold Brew, Nitro Cold Brew, and unsweetened teas. By substituting whole milk for oat or almond milk and skipping added syrups, you can dramatically reduce the calorie content of most drinks.</p>
+    <h2>Understanding Starbucks Nutrition Facts</h2>
+    <p>Starbucks provides detailed nutrition information for all standard menu items. Key things to watch for include added sugars, which can significantly increase the calorie count of drinks, and hidden fats from milk choices and whipped cream. Our calculator makes this data easy to understand and act on.</p>
+    <h2>Healthy Starbucks Drink Tips</h2>
+    <p>To keep your Starbucks order healthy, consider asking for fewer pumps of syrup, choosing non-fat or plant-based milk, and skipping whipped cream. Ordering a smaller size is also an easy way to cut calories without sacrificing your favourite drink.</p>
+
+    <div class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">How many calories are in a Starbucks Caffe Latte? <span>+</span></div>
+        <div class="faq-a">A Grande Caffe Latte made with 2% milk contains approximately 190 calories, 12g protein, 18g carbs, and 7g fat.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Is this Starbucks Nutrition Calculator free? <span>+</span></div>
+        <div class="faq-a">Yes, our calculator is 100% free to use with no sign-up required.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">What is the lowest calorie Starbucks drink? <span>+</span></div>
+        <div class="faq-a">The lowest calorie options include plain espresso (5 kcal), Americano (15 kcal), and unsweetened cold brew (5 kcal).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Can I track macros with this tool? <span>+</span></div>
+        <div class="faq-a">Absolutely. Our calculator tracks protein, carbohydrates, fat, and sugar in addition to total calories.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">How often is the nutrition data updated? <span>+</span></div>
+        <div class="faq-a">We update our nutrition database regularly to reflect the latest Starbucks menu changes and seasonal offerings.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Can I save my meal and come back later? <span>+</span></div>
+        <div class="faq-a">Yes, use the Save Meal button to store your current selection in your browser's local storage.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Does this work on mobile? <span>+</span></div>
+        <div class="faq-a">Yes, our calculator is fully mobile responsive and works on all devices including phones and tablets.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">Can I download my nutrition summary? <span>+</span></div>
+        <div class="faq-a">Yes, click the PDF button in the nutrition summary panel to download a copy of your results.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST SECTION ===== -->
+<section class="trust-section">
+  <div class="container">
+    <div class="trust-stats">
+      <div class="trust-stat"><span class="ts-num">50+</span><span class="ts-label">Tools Built</span></div>
+      <div class="trust-stat"><span class="ts-num">10K+</span><span class="ts-label">Happy Users</span></div>
+      <div class="trust-stat"><span class="ts-num">100%</span><span class="ts-label">Free Forever</span></div>
+      <div class="trust-stat"><span class="ts-num">2026</span><span class="ts-label">Updated Data</span></div>
+    </div>
+    <div class="trust-reviews">
+      <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><p>"This tool saved me so much time tracking my Starbucks orders. Super accurate and easy to use!"</p><span>— Sarah M.</span></div>
+      <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><p>"I've been using this daily for 3 months. Best free nutrition tool I've ever used."</p><span>— James K.</span></div>
+      <div class="review-card"><div class="stars">⭐⭐⭐⭐⭐</div><p>"The real-time updates are incredible. Finally a tool that actually works properly on mobile!"</p><span>— Priya R.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section class="about-section" id="about">
+  <div class="container about-inner">
+    <div class="about-text">
+      <div class="section-label">About Us</div>
+      <h2 class="section-title">Meet the Founder</h2>
+      <div class="founder-name">Dipendra</div>
+      <p>Dipendra is a passionate digital creator, web developer, and SEO specialist with deep expertise in building high-performance, SEO-friendly tools and websites. With a strong foundation in BTech Engineering, he has successfully created and launched more than 50+ online tools and websites, each focused on delivering exceptional user experience, blazing-fast performance, and top-tier search engine optimization.</p>
+      <p>He strongly believes in the power of honest work, complete transparency, and unconditional client satisfaction. Every project he builds reflects his dedication to quality, attention to detail, and commitment to solving real problems for real users. His approach is simple — build tools that genuinely help people and rank well on search engines at the same time.</p>
+      <p>Dipendra specializes in creating fast-loading, clean, and user-friendly web platforms that combine beautiful design with powerful backend functionality. His passion for continuous learning keeps him updated with the latest trends in SEO algorithms, UI/UX design principles, and modern web development technologies.</p>
+      <p>Through starbucksnutritioncalculator.org, Dipendra aims to empower users with accurate, real-time nutrition data so they can make smarter, healthier food and drink choices every single day. His vision is to make nutrition tracking simple, accessible, and completely free for everyone.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-avatar">👨‍💻</div>
+      <h3>Dipendra</h3>
+      <p class="about-role">BTech Engineer & Digital Creator</p>
+      <div class="about-badges">
+        <span class="badge">50+ Tools Built</span>
+        <span class="badge">SEO Expert</span>
+        <span class="badge">Web Developer</span>
+        <span class="badge">UI/UX Designer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>starbucksnutritioncalculator.org</h3>
+        <p>Have a question, suggestion, or want to collaborate? We'd love to hear from you.</p>
+        <p>📧 contact@starbucksnutritioncalculator.org</p>
+        <p>👤 Founder: Dipendra</p>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="Your Name" class="c-input" />
+        <input type="email" placeholder="Your Email" class="c-input" />
+        <textarea placeholder="Your Message..." class="c-input c-textarea"></textarea>
+        <button class="btn-primary">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <a href="#" class="logo footer-logo"><span class="logo-icon">☕</span><span class="logo-text">Starbucks<span class="logo-accent">Calc</span></span></a>
+      <p>Free Starbucks Nutrition Calculator — track calories, macros & build your perfect drink instantly. Built by Dipendra.</p>
+      <div class="social-icons">
+        <a href="#" class="social">📘</a>
+        <a href="#" class="social">🐦</a>
+        <a href="#" class="social">📸</a>
+        <a href="#" class="social">📌</a>
+        <a href="#" class="social">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Menu Guide</a></li>
+        <li><a href="#">Nutrition Tips</a></li>
+        <li><a href="#">Recipes</a></li>
+        <li><a href="#">Low Calorie Guide</a></li>
+        <li><a href="#">Keto Guide</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Information</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Disclaimer</a></li>
+        <li><a href="#">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 starbucksnutritioncalculator.org | All Rights Reserved | Built by Dipendra</p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" title="Back to top">↑</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
